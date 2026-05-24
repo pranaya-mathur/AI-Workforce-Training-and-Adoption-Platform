@@ -1,36 +1,74 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AetherAI — Role-Based AI Workforce Training & Adoption Platform
 
-## Getting Started
+Enterprise SaaS platform for AI literacy training with role-specific learning paths, mandatory safety modules, interactive prompt labs, and manager adoption analytics.
 
-First, run the development server:
+## Tech Stack
+
+- **Next.js 15+** (App Router, Server Components, Server Actions)
+- **TypeScript** (strict mode)
+- **Tailwind CSS** + **shadcn/ui** + **Lucide React**
+- **Supabase** (Auth, PostgreSQL, Realtime-ready)
+- **Recharts** for analytics dashboards
+- **next-themes** for dark/light mode
+
+## Quick Start (Demo Mode)
+
+The app runs in **demo mode** by default — no Supabase setup required.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) and click **Continue as Demo User**.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Demo user: **Alex Morgan** (Marketing Manager, Manager role — can access Reports).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Production Setup (Supabase)
 
-## Learn More
+1. Create a [Supabase](https://supabase.com) project
+2. Run the SQL schema from `supabase/schema.sql` in the SQL Editor
+3. Enable Email/Password auth + Google/Microsoft OAuth in Auth settings
+4. Copy `.env.example` to `.env.local` and fill in your keys:
 
-To learn more about Next.js, take a look at the following resources:
+```env
+NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
+NEXT_PUBLIC_DEMO_MODE=false
+NEXT_PUBLIC_SITE_URL=http://localhost:3000
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+5. Configure OAuth redirect URL: `http://localhost:3000/auth/callback`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Features
 
-## Deploy on Vercel
+| Feature | Route | Description |
+|---------|-------|-------------|
+| Home Dashboard | `/` | Role path cards with progress |
+| Learning Paths | `/paths` | All 5 role paths + module lists |
+| Prompt Lab | `/lab` | Split-screen prompt evaluation |
+| Scenarios | `/scenarios` | Real-world AI dilemma exercises |
+| Quizzes | `/quizzes` | MCQ with instant feedback |
+| Reports | `/reports` | Manager adoption dashboard (manager/admin only) |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Project Structure
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+src/
+├── actions/          # Server actions (auth, progress, lab, reports)
+├── app/
+│   ├── (app)/        # Authenticated app routes
+│   ├── (auth)/       # Login & signup
+│   ├── onboarding/   # Post-signup role selection
+│   └── auth/callback # OAuth callback
+├── components/       # UI components
+├── lib/
+│   ├── supabase/     # Supabase clients
+│   ├── demo-data.ts  # Realistic demo content
+│   └── types/        # TypeScript database types
+└── middleware.ts     # Route protection
+```
+
+## License
+
+Proprietary — Aether Corp © 2026
